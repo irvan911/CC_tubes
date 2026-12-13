@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+            $table->string('customer_name');
+            $table->string('phone', 20);
+            $table->string('table_number', 10)->nullable();
+            $table->text('note')->nullable();
+            $table->unsignedBigInteger('total')->default(0);
+            $table->string('status')->default('baru');
+            $table->string('served_by')->nullable(); // hostname server yang memproses (bukti load balancer)
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('orders');
+    }
+};
